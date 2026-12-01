@@ -14,6 +14,7 @@ paths:
         - Main Settings
       parameters:
         - $ref: '#/components/parameters/XRorCorrelationIdHeader'
+        - $ref: '#/components/parameters/KbnXsrfHeader'
       requestBody:
         required: true
         content:
@@ -79,6 +80,7 @@ paths:
         - Main Settings
       parameters:
         - $ref: '#/components/parameters/XRorCorrelationIdHeader'
+        - $ref: '#/components/parameters/KbnXsrfHeader'
       requestBody:
         required: true
         content:
@@ -161,6 +163,7 @@ paths:
         - License
       parameters:
         - $ref: '#/components/parameters/XRorCorrelationIdHeader'
+        - $ref: '#/components/parameters/KbnXsrfHeader'
         - in: query
           name: overwrite
           description: You can set value as true to overwrite existing license key. Default value is false.
@@ -488,6 +491,17 @@ components:
       description: ID to correlate requests/reponses logs within one ReadonlyREST KBN session
       schema:
         $ref: '#/components/schemas/XRorCorrelationId'
+    KbnXsrfHeader:
+      name: kbn-xsrf
+      in: header
+      required: true
+      description: >-
+        Any value. Kibana rejects a POST, PUT, PATCH or DELETE request without this header
+        with status 400 and the message "Request must contain a kbn-xsrf header."
+        A request with the kbn-version header does not need this header.
+      schema:
+        type: string
+        example: 'true'
 
   examples:
     RejectedByAclUnauthorizedResponseExample:
