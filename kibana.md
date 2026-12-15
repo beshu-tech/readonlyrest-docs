@@ -1822,6 +1822,17 @@ Sometimes, Enterprise users might need more flexibility and customize the plugin
 
 Visit the [Custom middleware](examples/custom-middleware/) to know more.
 
+Declare the middleware in one of these forms:
+
+* Function declaration: `function NAME(req, res, next) { ... }`. You can also use `async function NAME(req, res, next) { ... }`.
+* Function expression with `var`: `var NAME = function (req, res, next) { ... }`.
+
+Do not declare the middleware with `const` or `let`. The plugin rejects these forms.
+
+From ReadonlyREST version 1.74.0, if the plugin cannot load the middleware, or the middleware throws an error before it calls `next()` or sends a response, the plugin writes the error to the Kibana log. Then the request ends with an error response.
+
+Kibana 9.6.0 and later starts Node.js with the `--disallow-code-generation-from-strings` flag by default. On these Kibana versions, your middleware cannot use `eval`, `new Function`, or libraries that use them.
+
 
 
 ## Audit dashboard
