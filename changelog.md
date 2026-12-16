@@ -16,15 +16,15 @@ Because host name verification is now enforced, an LDAPS connector with `ssl_tru
 
 </details>
 <details>
-<summary><strong>🚀New</strong> (KBN) 9.5.7, 9.4.10, 8.19.26, 8.19.25 support</summary>
+<summary><strong>🚀New</strong> (KBN) 9.6.0, 9.5.8, 9.5.7, 9.4.10, 8.19.26, 8.19.25 support</summary>
 
-The ReadonlyREST Kibana plugin now ships builds for Kibana 9.5.7, 9.4.10, 8.19.26 and 8.19.25. Upgrade to the matching plugin build to keep ROR working after upgrading Kibana.
+ReadonlyREST now ships builds compatible with Kibana 9.6.0, 9.5.8, 9.5.7, 9.4.10, 8.19.26 and 8.19.25, so you can upgrade your Kibana instances to these versions without losing the ROR Kibana plugin. Pick the plugin build matching your exact Kibana version.
 
 </details>
 <details>
-<summary><strong>🚀New</strong> (ES) 9.5.7, 9.4.10, 8.19.26, 8.19.25 support</summary>
+<summary><strong>🚀New</strong> (ES) 9.6.0, 9.5.8, 9.5.7, 9.4.10, 8.19.26, 8.19.25 support</summary>
 
-The ReadonlyREST Elasticsearch plugin now ships builds for Elasticsearch 9.5.7, 9.4.10, 8.19.26 and 8.19.25. Install the plugin build matching your Elasticsearch version to keep your cluster secured after upgrading.
+ReadonlyREST now ships builds compatible with Elasticsearch 9.6.0, 9.5.8, 9.5.7, 9.4.10, 8.19.26 and 8.19.25, so you can upgrade your clusters to these versions while keeping the ROR security plugin. Pick the plugin build matching your exact Elasticsearch version.
 
 </details>
 <details>
