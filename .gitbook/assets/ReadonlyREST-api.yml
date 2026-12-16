@@ -496,9 +496,8 @@ components:
       in: header
       required: true
       description: >-
-        Any value. Kibana rejects a POST, PUT, PATCH or DELETE request without this header
+        Any value. ReadonlyREST rejects a POST, PUT, PATCH or DELETE request without this header
         with status 400 and the message "Request must contain a kbn-xsrf header."
-        A request with the kbn-version header does not need this header.
       schema:
         type: string
         example: 'true'
