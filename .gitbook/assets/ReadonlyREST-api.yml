@@ -14,6 +14,7 @@ paths:
         - Main Settings
       parameters:
         - $ref: '#/components/parameters/XRorCorrelationIdHeader'
+        - $ref: '#/components/parameters/KbnXsrfHeader'
       requestBody:
         required: true
         content:
@@ -32,6 +33,15 @@ paths:
                   $ref: "#/components/examples/UpdateMainSettingsSuccessResponse"
                 UpdateMainSettingsFailedResponse:
                   $ref: "#/components/examples/UpdateMainSettingsFailedResponse"
+        400:
+          description: The request has no kbn-xsrf header.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KbnXsrfRejectedResponse'
+              examples:
+                KbnXsrfHeaderMissingResponseExample:
+                  $ref: "#/components/examples/KbnXsrfHeaderMissingResponseExample"
         401:
           description: The request has no session and no credentials.
           content:
@@ -79,6 +89,7 @@ paths:
         - Main Settings
       parameters:
         - $ref: '#/components/parameters/XRorCorrelationIdHeader'
+        - $ref: '#/components/parameters/KbnXsrfHeader'
       requestBody:
         required: true
         content:
@@ -102,10 +113,14 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/BadRequestResponse'
+                oneOf:
+                  - $ref: '#/components/schemas/BadRequestResponse'
+                  - $ref: '#/components/schemas/KbnXsrfRejectedResponse'
               examples:
                 YamlFileExtensionRequiredResponseExample:
                   $ref: "#/components/examples/YamlFileExtensionRequiredResponseExample"
+                KbnXsrfHeaderMissingResponseExample:
+                  $ref: "#/components/examples/KbnXsrfHeaderMissingResponseExample"
         401:
           description: The request has no session and no credentials.
           content:
@@ -161,6 +176,7 @@ paths:
         - License
       parameters:
         - $ref: '#/components/parameters/XRorCorrelationIdHeader'
+        - $ref: '#/components/parameters/KbnXsrfHeader'
         - in: query
           name: overwrite
           description: You can set value as true to overwrite existing license key. Default value is false.
@@ -190,7 +206,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/BadRequestResponse'
+                oneOf:
+                  - $ref: '#/components/schemas/BadRequestResponse'
+                  - $ref: '#/components/schemas/KbnXsrfRejectedResponse'
               examples:
                 LicenseKeyExpired:
                   $ref: '#/components/examples/UpdateLicenseKeyExpiredResponse'
@@ -198,6 +216,8 @@ paths:
                   $ref: '#/components/examples/UpdateLicenseKeyMalformedResponse'
                 NoLicenseKeyProvided:
                   $ref: "#/components/examples/UpdateLicenseKeyNoLicenseKeyResponse"
+                KbnXsrfHeaderMissingResponseExample:
+                  $ref: "#/components/examples/KbnXsrfHeaderMissingResponseExample"
         401:
           description: The request has no session and no credentials.
           content:
@@ -312,6 +332,22 @@ components:
       scheme: basic
 
   schemas:
+    KbnXsrfRejectedResponse:
+      type: object
+      required:
+        - statusCode
+        - error
+        - message
+      properties:
+        statusCode:
+          type: integer
+          example: 400
+        error:
+          type: string
+          example: Bad Request
+        message:
+          type: string
+          example: Request must contain a kbn-xsrf header.
     BadRequestResponse:
       type: object
       required:
@@ -488,6 +524,16 @@ components:
       description: ID to correlate requests/reponses logs within one ReadonlyREST KBN session
       schema:
         $ref: '#/components/schemas/XRorCorrelationId'
+    KbnXsrfHeader:
+      name: kbn-xsrf
+      in: header
+      required: true
+      description: >-
+        Any value. ReadonlyREST rejects a POST, PUT, PATCH or DELETE request without this header
+        with status 400 and the message "Request must contain a kbn-xsrf header."
+      schema:
+        type: string
+        example: 'true'
 
   examples:
     RejectedByAclUnauthorizedResponseExample:
@@ -553,6 +599,13 @@ components:
       value:
         status: UNSUPPORTED_MEDIA_TYPE
         message: "We are unable to process your request because the provided media type is not supported. Please ensure you are using a compatible content type."
+
+    KbnXsrfHeaderMissingResponseExample:
+      summary: The request has no kbn-xsrf header
+      value:
+        statusCode: 400
+        error: Bad Request
+        message: Request must contain a kbn-xsrf header.
 
     YamlFileExtensionRequiredResponseExample:
       summary: Not supported file extension
