@@ -33,6 +33,15 @@ paths:
                   $ref: "#/components/examples/UpdateMainSettingsSuccessResponse"
                 UpdateMainSettingsFailedResponse:
                   $ref: "#/components/examples/UpdateMainSettingsFailedResponse"
+        400:
+          description: The request has no kbn-xsrf header.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KbnXsrfRejectedResponse'
+              examples:
+                KbnXsrfHeaderMissingResponseExample:
+                  $ref: "#/components/examples/KbnXsrfHeaderMissingResponseExample"
         401:
           description: The request has no session and no credentials.
           content:
@@ -104,10 +113,14 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/BadRequestResponse'
+                oneOf:
+                  - $ref: '#/components/schemas/BadRequestResponse'
+                  - $ref: '#/components/schemas/KbnXsrfRejectedResponse'
               examples:
                 YamlFileExtensionRequiredResponseExample:
                   $ref: "#/components/examples/YamlFileExtensionRequiredResponseExample"
+                KbnXsrfHeaderMissingResponseExample:
+                  $ref: "#/components/examples/KbnXsrfHeaderMissingResponseExample"
         401:
           description: The request has no session and no credentials.
           content:
@@ -193,7 +206,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/BadRequestResponse'
+                oneOf:
+                  - $ref: '#/components/schemas/BadRequestResponse'
+                  - $ref: '#/components/schemas/KbnXsrfRejectedResponse'
               examples:
                 LicenseKeyExpired:
                   $ref: '#/components/examples/UpdateLicenseKeyExpiredResponse'
@@ -201,6 +216,8 @@ paths:
                   $ref: '#/components/examples/UpdateLicenseKeyMalformedResponse'
                 NoLicenseKeyProvided:
                   $ref: "#/components/examples/UpdateLicenseKeyNoLicenseKeyResponse"
+                KbnXsrfHeaderMissingResponseExample:
+                  $ref: "#/components/examples/KbnXsrfHeaderMissingResponseExample"
         401:
           description: The request has no session and no credentials.
           content:
@@ -315,6 +332,22 @@ components:
       scheme: basic
 
   schemas:
+    KbnXsrfRejectedResponse:
+      type: object
+      required:
+        - statusCode
+        - error
+        - message
+      properties:
+        statusCode:
+          type: integer
+          example: 400
+        error:
+          type: string
+          example: Bad Request
+        message:
+          type: string
+          example: Request must contain a kbn-xsrf header.
     BadRequestResponse:
       type: object
       required:
@@ -566,6 +599,13 @@ components:
       value:
         status: UNSUPPORTED_MEDIA_TYPE
         message: "We are unable to process your request because the provided media type is not supported. Please ensure you are using a compatible content type."
+
+    KbnXsrfHeaderMissingResponseExample:
+      summary: The request has no kbn-xsrf header
+      value:
+        statusCode: 400
+        error: Bad Request
+        message: Request must contain a kbn-xsrf header.
 
     YamlFileExtensionRequiredResponseExample:
       summary: Not supported file extension
