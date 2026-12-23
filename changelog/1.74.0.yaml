@@ -1,0 +1,45 @@
+version: "1.74.0"
+release_date: "2026-12-23"
+entries:
+  - type: security
+    components: [kbn]
+    text: "[CVE-2026-137199](https://nvd.nist.gov/vuln/detail/CVE-2026-137199), [CVE-2026-140008](https://nvd.nist.gov/vuln/detail/CVE-2026-140008), [CVE-2026-140238](https://nvd.nist.gov/vuln/detail/CVE-2026-140238), [CVE-2026-137201](https://nvd.nist.gov/vuln/detail/CVE-2026-137201), [CVE-2026-139876](https://nvd.nist.gov/vuln/detail/CVE-2026-139876)"
+  - type: security
+    components: [es, kbn]
+    text: "ROR Docker images: [CVE-2026-61801](https://nvd.nist.gov/vuln/detail/CVE-2026-61801), [CVE-2025-47906](https://nvd.nist.gov/vuln/detail/CVE-2025-47906). The ROR Elasticsearch images also have a mitigation for [CVE-2026-114938](https://nvd.nist.gov/vuln/detail/CVE-2026-114938)"
+  - type: security
+    components: [es]
+    text: "[CVE-2026-142441](https://nvd.nist.gov/vuln/detail/CVE-2026-142441) to [CVE-2026-142452](https://nvd.nist.gov/vuln/detail/CVE-2026-142452), [CVE-2026-147423](https://nvd.nist.gov/vuln/detail/CVE-2026-147423), [CVE-2026-147407](https://nvd.nist.gov/vuln/detail/CVE-2026-147407), [CVE-2026-147427](https://nvd.nist.gov/vuln/detail/CVE-2026-147427), [CVE-2026-147405](https://nvd.nist.gov/vuln/detail/CVE-2026-147405), [CVE-2026-147426](https://nvd.nist.gov/vuln/detail/CVE-2026-147426), [CVE-2026-147409](https://nvd.nist.gov/vuln/detail/CVE-2026-147409), [CVE-2026-147420](https://nvd.nist.gov/vuln/detail/CVE-2026-147420), [CVE-2026-147431](https://nvd.nist.gov/vuln/detail/CVE-2026-147431), [CVE-2026-142546](https://nvd.nist.gov/vuln/detail/CVE-2026-142546), [CVE-2026-103617](https://nvd.nist.gov/vuln/detail/CVE-2026-103617), [CVE-2026-59171](https://nvd.nist.gov/vuln/detail/CVE-2026-59171), [CVE-2026-110879](https://nvd.nist.gov/vuln/detail/CVE-2026-110879), [CVE-2026-113602](https://nvd.nist.gov/vuln/detail/CVE-2026-113602)"
+  - type: enhancement
+    components: [kbn]
+    text: "When Kibana logs out a user after a ROR settings change, it first logs the reason"
+  - type: fix
+    components: [kbn]
+    text: "After an in-place Kibana upgrade, Kibana no longer runs a full saved objects migration for each request with basic auth"
+  - type: fix
+    components: [kbn]
+    text: "A DELETE, GET or OPTIONS request with a body to a path of `readonlyrest_kbn.whitelistedPaths` now reaches Kibana with its full body"
+  - type: fix
+    components: [kbn]
+    text: "Users with `ro` or `ro_strict` access can add and remove filters in the filter bar"
+  - type: fix
+    components: [kbn]
+    text: "On Kibana 8.14.0 and later, the Dashboards app stays visible when [`hide_apps`](https://docs.readonlyrest.com/kibana#hiding-kibana-apps) allows `Analytics|Dashboard`"
+  - type: fix
+    components: [kbn]
+    text: "For users with `ro` or `ro_strict` access, ROR no longer shows Kibana features that the Kibana Space turns off. For example, Observability no longer shows in the side navigation"
+  - type: fix
+    components: [kbn]
+    text: "Custom CSS and JS on the Kibana pages follow the current license. A license change applies without a Kibana restart"
+  - type: fix
+    components: [kbn]
+    text: "Kibana stops with a clear log message when ROR cannot open one of its ports"
+  - type: fix
+    components: [es]
+    text: "In an index, data stream, repository or snapshot pattern of the ROR settings, `?` now stands for exactly one character. It no longer matches a wildcard in a request"
+  - type: fix
+    components: [es]
+    text: "The [`blocks_history`](https://docs.readonlyrest.com/elasticsearch#blocks_history-in-audit-logs) field of an audit event lists the blocks in the order in which ROR checked them"
+  - type: fix
+    components: [es]
+    text: "ROR no longer logs a false `FlowControlHandler` warning for each new HTTPS connection. This affected ES 9.4.8 to 9.4.10, and ES 9.5.5 and later"
