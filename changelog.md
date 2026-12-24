@@ -2,6 +2,92 @@
 
 # Changelog
 
+### (2026-12-23) What's new in **ROR 1.74.0**
+<details>
+<summary><strong>🚨Security Fix</strong> (KBN) <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137199">CVE-2026-137199</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140008">CVE-2026-140008</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140238">CVE-2026-140238</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137201">CVE-2026-137201</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139876">CVE-2026-139876</a></summary>
+
+This release addresses five security vulnerabilities affecting the Kibana side of the ROR plugin. We recommend upgrading the ROR Kibana plugin to 1.74.0 to stay protected.
+
+</details>
+<details>
+<summary><strong>🚨Security Fix</strong> (ES|KBN) ROR Docker images: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-61801">CVE-2026-61801</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2025-47906">CVE-2025-47906</a>. The ROR Elasticsearch images also have a mitigation for <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-114938">CVE-2026-114938</a></summary>
+
+The ROR Docker images for both Elasticsearch and Kibana have been rebuilt to fix CVE-2026-61801 and CVE-2025-47906. The Elasticsearch images additionally include a mitigation for CVE-2026-114938. If you deploy ROR via Docker, pull the updated 1.74.0 images.
+
+</details>
+<details>
+<summary><strong>🚨Security Fix</strong> (ES) <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142441">CVE-2026-142441</a> to <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142452">CVE-2026-142452</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-147423">CVE-2026-147423</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-147407">CVE-2026-147407</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-147427">CVE-2026-147427</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-147405">CVE-2026-147405</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-147426">CVE-2026-147426</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-147409">CVE-2026-147409</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-147420">CVE-2026-147420</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-147431">CVE-2026-147431</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142546">CVE-2026-142546</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-103617">CVE-2026-103617</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-59171">CVE-2026-59171</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-110879">CVE-2026-110879</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-113602">CVE-2026-113602</a></summary>
+
+A batch of security vulnerabilities affecting the Elasticsearch side of the ROR plugin is fixed in this release. Upgrade the ROR Elasticsearch plugin to 1.74.0 to pick up these fixes.
+
+</details>
+<details>
+<summary><strong>🧐Enhancement</strong> (KBN) When Kibana logs out a user after a ROR settings change, it first logs the reason</summary>
+
+When a ROR settings change forces Kibana to log a user out, the reason is now written to the Kibana log before the logout happens. This makes it easier to diagnose unexpected logouts in production.
+
+</details>
+<details>
+<summary><strong>🐞Fix</strong> (KBN) After an in-place Kibana upgrade, Kibana no longer runs a full saved objects migration for each request with basic auth</summary>
+
+After upgrading Kibana in place, requests authenticated with basic auth could trigger a full saved objects migration on every call, causing severe slowdowns. ROR now avoids this, so basic auth requests are handled normally after an upgrade.
+
+</details>
+<details>
+<summary><strong>🐞Fix</strong> (KBN) A DELETE, GET or OPTIONS request with a body to a path of <code>readonlyrest_kbn.whitelistedPaths</code> now reaches Kibana with its full body</summary>
+
+Requests using DELETE, GET or OPTIONS that carry a body and target a path listed in `readonlyrest_kbn.whitelistedPaths` are now forwarded to Kibana with the body intact, instead of having it stripped.
+
+</details>
+<details>
+<summary><strong>🐞Fix</strong> (KBN) Users with <code>ro</code> or <code>ro_strict</code> access can add and remove filters in the filter bar</summary>
+
+Read-only users (`ro` and `ro_strict`) can now add and remove filters in Kibana's filter bar again, which was previously blocked.
+
+</details>
+<details>
+<summary><strong>🐞Fix</strong> (KBN) On Kibana 8.14.0 and later, the Dashboards app stays visible when <a href="https://docs.readonlyrest.com/kibana#hiding-kibana-apps"><code>hide_apps</code></a> allows <code>Analytics|Dashboard</code></summary>
+
+On Kibana 8.14.0 and newer, the Dashboards app was being hidden even when `hide_apps` permitted `Analytics|Dashboard`. The app now stays visible as configured.
+
+</details>
+<details>
+<summary><strong>🐞Fix</strong> (KBN) For users with <code>ro</code> or <code>ro_strict</code> access, ROR no longer shows Kibana features that the Kibana Space turns off. For example, Observability no longer shows in the side navigation</summary>
+
+For `ro` and `ro_strict` users, ROR now respects the features disabled in a Kibana Space, so apps turned off at the Space level (such as Observability) no longer appear in the side navigation.
+
+</details>
+<details>
+<summary><strong>🐞Fix</strong> (KBN) Custom CSS and JS on the Kibana pages follow the current license. A license change applies without a Kibana restart</summary>
+
+Custom CSS and JS injected into Kibana pages now reflect the current license, so a license change takes effect immediately without restarting Kibana.
+
+</details>
+<details>
+<summary><strong>🐞Fix</strong> (KBN) Kibana stops with a clear log message when ROR cannot open one of its ports</summary>
+
+If ROR cannot bind one of its ports, Kibana now shuts down with an explicit log message instead of failing silently or with an unclear error.
+
+</details>
+<details>
+<summary><strong>🐞Fix</strong> (ES) In an index, data stream, repository or snapshot pattern of the ROR settings, <code>?</code> now stands for exactly one character. It no longer matches a wildcard in a request</summary>
+
+In index, data stream, repository and snapshot patterns in the ROR settings, `?` now matches exactly one character, as in standard wildcard semantics. Previously it could also match a wildcard character in the request, which could make rules match more broadly than intended.
+
+</details>
+<details>
+<summary><strong>🐞Fix</strong> (ES) The <a href="https://docs.readonlyrest.com/elasticsearch#blocks_history-in-audit-logs"><code>blocks_history</code></a> field of an audit event lists the blocks in the order in which ROR checked them</summary>
+
+The `blocks_history` field of an audit event now lists the ACL blocks in the order ROR evaluated them, making it easier to trace which rule matched or rejected a request.
+
+</details>
+<details>
+<summary><strong>🐞Fix</strong> (ES) ROR no longer logs a false <code>FlowControlHandler</code> warning for each new HTTPS connection. This affected ES 9.4.8 to 9.4.10, and ES 9.5.5 and later</summary>
+
+A spurious `FlowControlHandler` warning was logged on every new HTTPS connection on Elasticsearch 9.4.8–9.4.10 and 9.5.5+. This noise is now gone.
+
+</details>
+
 ### (2026-11-12) What's new in **ROR 1.73.1**
 <details>
 <summary><strong>🚨Security Fix</strong> (ES) <a href="https://docs.readonlyrest.com/elasticsearch#ldap-connector">LDAP connector</a> with LDAPS and <code>ssl_trust_all_certs: false</code> (the default): ROR did not check the host name in the server certificate. So a server with a trusted certificate for another name could act as the LDAP server. ROR now checks the host name.</summary>
